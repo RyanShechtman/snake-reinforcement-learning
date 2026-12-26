@@ -1,0 +1,21 @@
+{
+  "urls": [
+    "https://raevaen.github.io/Snake-web/",
+    "https://stinos3.github.io/game.html",
+    "https://stonedhawk.github.io/snake-reloaded/",
+    "https://mathildemouw.github.io/Object-Oriented-JS-Snake/",
+    "https://millenium3000.github.io/snakegame2/"
+  ],
+  "target": 10,
+  "move_limit": 500,
+  "checkpoint": "8535613b49696b998e0202466bb75c9207d54a529dc8e442982637b5c8ca28ab",
+  "sources": {
+    "snake_player.py": "b706cd77cf8a539caee0be9eeeb803e664d0c78e471d155b4718a537b89308a8",
+    "portable_game.js": "cc4bbf3fef1d5821e0818b04b41b22392058fa49344123862a3a408f27a6c9d4",
+    "transfer/adapter.cjs": "715cddef1ba7e660cd3bad594eed5b088fd193a27b3eb88d57537b92d26bdd0f",
+    "transfer/pixels.cjs": "1ac93b23b517ffac5d41158b78ae2e7dacaf19236e3acec53aa3f1bb686efb05",
+    "transfer/calibrate.cjs": "518da0100d86075ae467156ef4b672e5f96de1f5b59e6a0e96aff79cd61072d8",
+    "transfer/browser_player.cjs": "a8e1cdbb380611df4d38b717308ef703726b198eefde38421f35543aab89e761",
+    "package-lock.json": "fa110ea15d0781f4a87923b9b49c4c577db95f73a1937d4663292fbd7e92973f"
+  }
+}

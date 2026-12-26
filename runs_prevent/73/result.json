@@ -1,0 +1,17 @@
+{
+  "seed": 73,
+  "first": 1600000,
+  "repeats": 4,
+  "train_boards": 741,
+  "validation_boards": 495,
+  "positions": 72129,
+  "positive": 6164,
+  "validation_games": 990,
+  "selected": {
+    "epoch": 18,
+    "bias": 1.0,
+    "wins": 915,
+    "collisions": 0,
+    "steps": 506.2109289617486
+  }
+}

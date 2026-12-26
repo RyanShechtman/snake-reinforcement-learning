@@ -1,0 +1,46 @@
+name: Verify Snake results
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SDL_VIDEODRIVER: dummy
+      SDL_AUDIODRIVER: dummy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-demo.txt
+      - run: python -m pip install -r requirements-demo.txt
+      - run: python -m unittest -v test_board_transfer
+      - name: Reproduce the featured win with the default neural policy
+        shell: bash
+        run: |
+          python demo.py --seed 1650387 --fps 0 | tee demo.log
+          grep -Fx "Win | Score 222 | Steps 4966" demo.log
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check frozen models and paired game results
+        run: python review.py
+      - name: Replay selected games and compare all six metrics
+        run: python -m unittest -v test_study test_review test_transfer
+      - name: Check both third-party Snake engines and replay data
+        run: |
+          npm ci --ignore-scripts
+          python -m unittest -v test_cross_play test_pixels test_auto
+      - name: Fit and evaluate a small endgame student offline
+        run: python finish_study.py --quick

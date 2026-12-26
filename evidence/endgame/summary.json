@@ -1,0 +1,24 @@
+{
+  "15": {
+    "runs_final\\fit\\42\\best.npz": {
+      "games": 1000,
+      "wins": 901,
+      "win_rate": 0.901,
+      "wilson95": [
+        0.8809263810632508,
+        0.9180045586313342
+      ],
+      "mean_score": 220.573,
+      "collisions": 1,
+      "timeouts": 98,
+      "max_stall": 225,
+      "moves_per_win": 5809.638179800222,
+      "moves_per_apple_wins": 26.16954135045145,
+      "moves_per_apple_all": 26.187253199620987,
+      "direct_fraction": 0.476567848286055,
+      "verified": 2,
+      "first_failure": 1500001,
+      "reset_latency_us": 8.78765
+    }
+  }
+}

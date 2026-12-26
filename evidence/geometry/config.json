@@ -1,0 +1,31 @@
+{
+  "models": [
+    "runs_research\\calibrated\\42\\best.json"
+  ],
+  "sizes": [
+    15
+  ],
+  "first": 1500000,
+  "games": 1000,
+  "verify": 2,
+  "out": "evidence\\geometry",
+  "python": "3.12.4",
+  "packages": {
+    "numpy": "2.5.5",
+    "numba": "0.68.1",
+    "gymnasium": "1.4.0"
+  },
+  "sha256": {
+    "runs_research\\calibrated\\42\\best.json": "c0f3535310c7b3dd03f53260200448d653c378e062273c5db1b9e994dd610547",
+    "snake_env.py": "0e4666cd22039bb85fb8490a5a8863b993c9888a90c59c6abe8e387baaacc3be",
+    "local_policy.py": "4cc81144fe0682a33843fa02455b19d436c2c1f693d387b3000209cc20bf3766",
+    "grid_policy.py": "64c3bd69b4fefe2c6ccc7691b22ed5cc68dd6a8278fe5f6c0c33b10bc1a87aad",
+    "connected_policy.py": "c44d2864deb6344ed910052899da9e42da6b5e59e19f5c0a6d46d94f204350a3",
+    "fast_snake.py": "68d216a70bb41bda704cc5943656134655c02d879eb7e05969e5774bba36de6b",
+    "benchmark_research.py": "04fef0afaf36a922dc54e7cc199686b62be8887270b3fb63d1f6b50d25288580",
+    "survival_policy.py": "3ff98bce592549305643f6268ea1ad0ded1dce5f56632c17afd4929932cc0aae",
+    "choice_features.py": "65e0f2315cbbf4b7b404014b3ed02271008274f44b5bcb592a1bdba82d1a4c2c",
+    "endgame.py": "fe1a5d75bbb3f3fe70e98feff193a954772eacc53d3d29a67b2ab98057ae5c51",
+    "forage.py": "4df10ab21bae7f4aae53360b42ce709c720c6ea432eef45b9849a33e3f6dda77"
+  }
+}

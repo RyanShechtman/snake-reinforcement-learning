@@ -1,0 +1,21 @@
+{
+  "urls": [
+    "https://armin-l.github.io/Snake/",
+    "https://snake-game-ten-gamma.vercel.app/",
+    "https://yjshu2000.github.io/jsnake-game/",
+    "https://masons-arcade.vercel.app/snake.html",
+    "https://vuila9.github.io/projects/Snake/Snake.html"
+  ],
+  "target": 10,
+  "move_limit": 500,
+  "checkpoint": "8535613b49696b998e0202466bb75c9207d54a529dc8e442982637b5c8ca28ab",
+  "sources": {
+    "snake_player.py": "b706cd77cf8a539caee0be9eeeb803e664d0c78e471d155b4718a537b89308a8",
+    "portable_game.js": "cc4bbf3fef1d5821e0818b04b41b22392058fa49344123862a3a408f27a6c9d4",
+    "transfer/adapter.cjs": "715cddef1ba7e660cd3bad594eed5b088fd193a27b3eb88d57537b92d26bdd0f",
+    "transfer/pixels.cjs": "6bfd0f68166b6494e33e837d1c1e353c784c3f3a7da8ba7ba4d6f8208421908a",
+    "transfer/calibrate.cjs": "b7cce157d75c4f533f1ec8110921b5c5d9db11e391cc3aeb10e9189bd4c43dc2",
+    "transfer/browser_player.cjs": "c23c59243594cc1abc5ffd4c8fa6230a039c5a3cb7df00bdcca3f78877fc6bd8",
+    "package-lock.json": "fa110ea15d0781f4a87923b9b49c4c577db95f73a1937d4663292fbd7e92973f"
+  }
+}

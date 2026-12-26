@@ -1,0 +1,24 @@
+{
+  "15": {
+    "runs_window\\old12.npz": {
+      "games": 3000,
+      "wins": 2713,
+      "win_rate": 0.9043333333333333,
+      "wilson95": [
+        0.8932850413124762,
+        0.9143474630183103
+      ],
+      "mean_score": 220.257,
+      "collisions": 1,
+      "timeouts": 286,
+      "max_stall": 225,
+      "moves_per_win": 5816.460007371913,
+      "moves_per_apple_wins": 26.200270303477087,
+      "moves_per_apple_all": 26.23331683745201,
+      "direct_fraction": 0.47680663951656477,
+      "verified": 2,
+      "first_failure": 1800002,
+      "reset_latency_us": 5.5971
+    }
+  }
+}

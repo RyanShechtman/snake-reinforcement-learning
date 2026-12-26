@@ -1,0 +1,12 @@
+{"epoch": 6, "bias": 0.25, "wins": 373, "collisions": 25, "steps": 573.4932975871313}
+{"epoch": 6, "bias": 1.0, "wins": 885, "collisions": 2, "steps": 544.1401129943503}
+{"epoch": 6, "bias": 1.75, "wins": 927, "collisions": 0, "steps": 487.3247033441208}
+{"epoch": 6, "bias": 2.5, "wins": 915, "collisions": 0, "steps": 480.95956284153004}
+{"epoch": 12, "bias": 0.25, "wins": 717, "collisions": 2, "steps": 519.997210599721}
+{"epoch": 12, "bias": 1.0, "wins": 919, "collisions": 0, "steps": 497.9651795429815}
+{"epoch": 12, "bias": 1.75, "wins": 922, "collisions": 0, "steps": 477.32104121475055}
+{"epoch": 12, "bias": 2.5, "wins": 917, "collisions": 0, "steps": 476.5627044711014}
+{"epoch": 18, "bias": 0.25, "wins": 661, "collisions": 3, "steps": 570.3055975794251}
+{"epoch": 18, "bias": 1.0, "wins": 904, "collisions": 0, "steps": 503.1504424778761}
+{"epoch": 18, "bias": 1.75, "wins": 927, "collisions": 0, "steps": 482.2135922330097}
+{"epoch": 18, "bias": 2.5, "wins": 928, "collisions": 0, "steps": 474.5657327586207}

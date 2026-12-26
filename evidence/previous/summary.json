@@ -1,0 +1,24 @@
+{
+  "15": {
+    "runs_choices\\traps\\123\\best.npz": {
+      "games": 1000,
+      "wins": 873,
+      "win_rate": 0.873,
+      "wilson95": [
+        0.850925247428215,
+        0.8922199907415611
+      ],
+      "mean_score": 220.497,
+      "collisions": 1,
+      "timeouts": 126,
+      "max_stall": 225,
+      "moves_per_win": 5804.9049255441005,
+      "moves_per_apple_wins": 26.148220385333786,
+      "moves_per_apple_all": 26.191109176088563,
+      "direct_fraction": 0.4766187295065239,
+      "verified": 2,
+      "first_failure": 1500001,
+      "reset_latency_us": 7.7052
+    }
+  }
+}

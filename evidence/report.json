@@ -1,0 +1,112 @@
+{
+  "first": 1500000,
+  "games": 1000,
+  "policies": {
+    "vision": {
+      "games": 1000,
+      "wins": 797,
+      "win_rate": 0.797,
+      "wilson95": [
+        0.7709550842197125,
+        0.820771821239868
+      ],
+      "mean_score": 219.334,
+      "collisions": 0,
+      "timeouts": 203,
+      "max_stall": 225,
+      "moves_per_win": 5798.712672521958,
+      "moves_per_apple_wins": 26.120327353702514,
+      "moves_per_apple_all": 26.163362725341262,
+      "direct_fraction": 0.4771034130595348,
+      "verified": 2,
+      "first_failure": 1500001,
+      "last_three_losses": 82
+    },
+    "previous": {
+      "games": 1000,
+      "wins": 873,
+      "win_rate": 0.873,
+      "wilson95": [
+        0.850925247428215,
+        0.8922199907415611
+      ],
+      "mean_score": 220.497,
+      "collisions": 1,
+      "timeouts": 126,
+      "max_stall": 225,
+      "moves_per_win": 5804.9049255441005,
+      "moves_per_apple_wins": 26.148220385333786,
+      "moves_per_apple_all": 26.191109176088563,
+      "direct_fraction": 0.4766187295065239,
+      "verified": 2,
+      "first_failure": 1500001,
+      "last_three_losses": 87
+    },
+    "endgame": {
+      "games": 1000,
+      "wins": 901,
+      "win_rate": 0.901,
+      "wilson95": [
+        0.8809263810632508,
+        0.9180045586313342
+      ],
+      "mean_score": 220.573,
+      "collisions": 1,
+      "timeouts": 98,
+      "max_stall": 225,
+      "moves_per_win": 5809.638179800222,
+      "moves_per_apple_wins": 26.16954135045145,
+      "moves_per_apple_all": 26.187253199620987,
+      "direct_fraction": 0.476567848286055,
+      "verified": 2,
+      "first_failure": 1500001,
+      "last_three_losses": 59
+    },
+    "geometry": {
+      "games": 1000,
+      "wins": 1000,
+      "win_rate": 1.0,
+      "wilson95": [
+        0.9961732415144451,
+        1.0
+      ],
+      "mean_score": 222.0,
+      "collisions": 0,
+      "timeouts": 0,
+      "max_stall": 223,
+      "moves_per_win": 7442.45,
+      "moves_per_apple_wins": 33.52454954954955,
+      "moves_per_apple_all": 33.52454954954955,
+      "direct_fraction": 0.25898198198198197,
+      "verified": 2,
+      "first_failure": null,
+      "last_three_losses": 0
+    }
+  },
+  "endgame_vs": {
+    "vision": {
+      "gained": 138,
+      "lost": 34,
+      "both_won": 763,
+      "mean_step_change": -3.562254259501966,
+      "exact_p": 4.605473988366557e-16,
+      "win_rate_change": 0.104
+    },
+    "previous": {
+      "gained": 38,
+      "lost": 10,
+      "both_won": 863,
+      "mean_step_change": -3.1286210892236386,
+      "exact_p": 6.169640777642371e-05,
+      "win_rate_change": 0.028
+    },
+    "geometry": {
+      "gained": 0,
+      "lost": 99,
+      "both_won": 901,
+      "mean_step_change": -1626.7902330743618,
+      "exact_p": 3.1554436208840472e-30,
+      "win_rate_change": -0.099
+    }
+  }
+}

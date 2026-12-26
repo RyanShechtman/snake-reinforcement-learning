@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Snake / Policy replay</title>
+<!-- Built with build_replay.py. Edit viewer/page.html and viewer/player.js. -->
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+#recording{font:600 1.85cqw/1.4 Consolas,monospace}
+:root{--paper:#f7f6f1;--ink:#101528;--blue:#88aaff;--mint:#8bf7a9;--thumb:#354daf}
+body{margin:0;color:var(--ink);background:var(--paper);font:500 16px/1.2 "Segoe UI",Arial,sans-serif}
+main{width:min(88vw,112vh,1280px);margin:1.4vh auto 0;container-type:inline-size}
+header,.row,form,.controls,footer,.transport,.jumps{display:flex;align-items:center}
+header,footer,.controls,.row{justify-content:space-between}
+header{flex-wrap:wrap;padding-bottom:1.65cqw;border-bottom:1.5px solid}
+h1{font:900 5.3cqw/1.02 "Segoe UI",Arial,sans-serif;letter-spacing:-.18cqw;margin:0}
+h1 span{color:#c2c4c8}
+.examples{display:flex;gap:1.2cqw;align-items:center;width:100%;margin-top:1.6cqw}
+.examples button,.examples select{font-size:1.7cqw;height:3.6cqw;border-width:1.5px}
+.examples select{margin-right:auto}
+.examples button{border-color:#c0c3cd}
+form,.jumps{gap:1.3cqw}
+button,select,.field{display:flex;align-items:center;justify-content:center;background:transparent;color:inherit;border:2px solid;border-radius:.78cqw;height:4.15cqw;padding:0 1.5cqw;font:650 1.95cqw/1 "Segoe UI",Arial,sans-serif;cursor:pointer}
+.field,select{font-weight:500;padding:0 1.15cqw;gap:1cqw}
+input{color:inherit;background:transparent;font:500 2cqw/1 Consolas,monospace;letter-spacing:.06em;width:11.8ch;min-width:0;border:0;padding:0}
+.field{cursor:text}
+.solid{background:var(--ink);color:white;border-color:var(--ink);padding:0 2.6cqw}
+button:hover:not(:disabled),select:hover{background:#e1e6f4}
+.solid:hover:not(:disabled){background:var(--thumb)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #4264d2;outline-offset:3px}
+.icon{width:5.2cqw;padding:0}
+svg{width:2.65cqw;fill:currentColor}
+.boards{display:grid;grid-template-columns:1fr 1fr;gap:4cqw}
+figure{margin:0;min-width:0;--snake:var(--blue)}
+figure+figure{--snake:var(--mint)}
+.row{height:6.35cqw;font-size:2.55cqw;font-weight:800;letter-spacing:-.075cqw}
+.name{display:flex;align-items:center;gap:1cqw}
+.name:before{content:"";width:2.32cqw;height:2.32cqw;border-radius:50%;background:var(--snake)}
+.score,footer{font:600 2.28cqw/1.2 Consolas,monospace;letter-spacing:-.045cqw}
+.plot{position:relative}
+canvas{display:block;width:100%;aspect-ratio:1;background:#0b0f20;border-radius:1.12cqw}
+.result:not(:empty){position:absolute;bottom:1.1cqw;left:1.1cqw;padding:.55cqw 1cqw;background:var(--ink);color:white;border:1px solid #fff;border-radius:.45cqw;font-size:1.7cqw;font-weight:650}
+.timeline{position:relative;margin:2.46cqw 0 1.4cqw;height:2.8cqw;display:grid;align-items:center}
+#seek{appearance:none;cursor:pointer;margin:0;height:100%;width:100%;position:relative;z-index:1}
+#seek::-webkit-slider-thumb{appearance:none;width:2.22cqw;height:2.22cqw;border-radius:50%;background:var(--thumb);border:1px solid white}
+#seek::-moz-range-thumb{width:2.22cqw;height:2.22cqw;border-radius:50%;background:var(--thumb);border:1px solid white}
+.track{position:absolute;left:0;right:0;background:#c8c9ce;height:.86cqw;border-radius:2cqw}
+.progress{height:100%;border-radius:2cqw;background:#a3a9b6}
+#mark{position:absolute;top:50%;height:2.3cqw;width:2px;transform:translateY(-50%);background:var(--ink)}
+.transport{gap:1.65cqw}
+#play{padding:0;border-radius:50%;height:5.34cqw;width:5.34cqw}
+#play svg{width:2.4cqw}
+.separator{height:3.7cqw;width:1.5px;background:#a9abb2;margin:0 .7cqw}
+#count{font-size:2cqw;font-weight:650;font-variant-numeric:tabular-nums}
+.jumps button{padding:0 2.15cqw}
+footer{margin:2cqw 0 0;padding:1.25cqw 0;border-top:1.5px solid;font-size:1.7cqw;font-weight:500}
+@media(max-width:760px),(max-height:550px){
+main{width:min(94vw,820px);margin-top:18px}
+h1{font-size:7.8cqw;letter-spacing:-.4cqw;margin-bottom:14px}
+#recording{width:100%;font-size:13px;margin-bottom:10px}
+.examples{order:4;gap:7px;margin:2px 0 8px;display:grid;grid-template-columns:1fr 1fr}
+.examples button,.examples select{font-size:13px;height:36px;padding:0 9px}
+.examples select{margin:0;width:100%;grid-column:1 / -1}
+form{order:3;gap:8px;width:100%;margin-bottom:8px}
+.field{flex:1;justify-content:flex-start;padding:0 9px;gap:6px}
+input{font-size:15px;width:11ch}
+button,.field,select{font-size:15px;height:39px;border-radius:7px;border-width:1.5px}
+.solid,.jumps button{padding:0 14px}
+button.icon{width:42px}
+svg,#play svg{width:21px}
+.boards{gap:3cqw}
+.row{display:block;height:auto;font-size:clamp(13px,3.9cqw,21px);padding:13px 0 9px}
+.score{display:block;font-size:clamp(13px,3.7cqw,19px);margin-top:4px}
+.result:not(:empty){font-size:12px;padding:4px;border-radius:3px}
+.timeline{height:36px;margin:12px 0 6px}
+.track{height:7px}
+#mark{height:21px}
+#seek::-webkit-slider-thumb{width:22px;height:22px}
+#seek::-moz-range-thumb{width:22px;height:22px}
+.controls{flex-wrap:wrap;gap:13px}
+.transport,.jumps{gap:9px}
+#play{width:45px;height:45px}
+#count{font-size:14px;order:3}
+.jumps{order:4}
+.jumps button{font-size:14px;padding:0 10px}
+.separator{display:none}
+select{margin-left:auto}
+footer{margin-top:18px;padding:13px 0;font-size:clamp(10px,2.85cqw,14px);gap:10px}
+footer span:last-child{text-align:right}
+}
+</style>
+<main>
+  <header>
+    <h1>Snake <span>/</span> Policy replay</h1>
+    <span id="recording" hidden>Recorded in Chrome · 17 × 15</span>
+    <form id="form">
+      <label class="field">Seed <input id="seed" value="1650387" inputmode="numeric" required pattern="[0-9]{1,10}" maxlength="10" autocomplete="off"></label>
+      <button class="solid">Run</button>
+      <button id="random" class="icon" type="button" aria-label="Run a random seed" title="Run a random seed">
+        <svg viewBox="0 0 24 24"><rect x="1.3" y="1.3" width="21.4" height="21.4" rx="4" stroke="currentColor" stroke-width="1.7" fill="none"/><circle cx="6.5" cy="17.5" r="1.65"/><circle cx="12" cy="12" r="1.65"/><circle cx="17.5" cy="6.5" r="1.65"/></svg>
+      </button>
+    </form>
+    <div class="examples">
+      <select id="comparison" aria-label="Compare policies">
+        <option value="current">Previous vs current</option>
+        <option value="transfer">Google Snake · recorded run</option>
+        <option value="long">Google Snake · long run</option>
+        <option value="engines">One model · two engines</option>
+        <option value="window">Same model · different starts</option>
+        <option value="original">Original study</option>
+      </select>
+      <button id="recovery">Recovered win</button>
+      <button id="regression">Lost win</button>
+    </div>
+  </header>
+  <section class="boards" aria-label="Policy comparison">
+    <figure>
+      <figcaption class="row"><span class="name">Previous policy</span><span class="score"></span></figcaption>
+      <div class="plot"><canvas width="1200" height="1200" aria-label="Previous policy board"></canvas><span role="status" class="result"></span></div>
+    </figure>
+    <figure>
+      <figcaption class="row"><span class="name">Endgame policy</span><span class="score"></span></figcaption>
+      <div class="plot"><canvas width="1200" height="1200" aria-label="Endgame policy board"></canvas><span role="status" class="result"></span></div>
+    </figure>
+  </section>
+  <div class="timeline">
+    <div class="track"><div class="progress"></div><span id="mark"></span></div>
+    <input id="seek" type="range" min="0" step="1" value="0" aria-label="Move">
+  </div>
+  <div class="controls">
+    <div class="transport">
+      <button class="icon" id="back" title="Previous move (←)" aria-label="Previous move"><svg viewBox="0 0 24 24"><path d="M4 5h2v14H4zM19 5v14L8 12z"/></svg></button>
+      <button class="solid" id="play" aria-label="Play"><svg viewBox="0 0 24 24"><path/></svg></button>
+      <button class="icon" id="next" title="Next move (→)" aria-label="Next move"><svg viewBox="0 0 24 24"><path d="M18 5h2v14h-2zM5 5v14l11-7z"/></svg></button>
+    </div>
+    <div class="separator"></div>
+    <select id="speed" aria-label="Playback speed">
+      <option value="5">5 moves/s</option><option value="15">15 moves/s</option>
+      <option value="30" selected>30 moves/s</option><option value="120">120 moves/s</option>
+      <option value="480">480 moves/s</option>
+    </select>
+    <div class="separator"></div>
+    <span id="count"></span>
+    <div class="jumps">
+      <button id="split" title="Jump to the first different action">First split</button>
+      <button id="finish">Finish</button>
+    </div>
+  </div>
+  <footer><span id="caption">First split</span><span id="detail"></span></footer>
+  <noscript>Enable JavaScript to run the two local models.</noscript>
+</main>
+<script>
+"use strict";
+/* bundle */
+</script>
+</html>

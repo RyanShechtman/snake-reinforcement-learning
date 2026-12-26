@@ -1,0 +1,24 @@
+{
+  "15": {
+    "runs_research\\calibrated\\42\\best.json": {
+      "games": 1000,
+      "wins": 1000,
+      "win_rate": 1.0,
+      "wilson95": [
+        0.9961732415144451,
+        1.0
+      ],
+      "mean_score": 222.0,
+      "collisions": 0,
+      "timeouts": 0,
+      "max_stall": 223,
+      "moves_per_win": 7442.45,
+      "moves_per_apple_wins": 33.52454954954955,
+      "moves_per_apple_all": 33.52454954954955,
+      "direct_fraction": 0.25898198198198197,
+      "verified": 2,
+      "first_failure": null,
+      "reset_latency_us": 1.87165
+    }
+  }
+}

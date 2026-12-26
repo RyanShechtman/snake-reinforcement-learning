@@ -1,0 +1,37 @@
+{
+  "sha256": "8535613b49696b998e0202466bb75c9207d54a529dc8e442982637b5c8ca28ab",
+  "first": 1920000,
+  "games": 300,
+  "methods": {
+    "simulator": {
+      "mean": 48.1,
+      "median": 43.0,
+      "reached100": 21,
+      "stops": {
+        "tail": 300
+      }
+    },
+    "danger": {
+      "mean": 191.69,
+      "median": 250.5,
+      "reached100": 250,
+      "stops": {
+        "collision": 241,
+        "tail": 23,
+        "filled": 24,
+        "timeout": 12
+      }
+    },
+    "history": {
+      "mean": 191.88666666666666,
+      "median": 250.0,
+      "reached100": 250,
+      "stops": {
+        "collision": 261,
+        "filled": 24,
+        "timeout": 13,
+        "tail": 2
+      }
+    }
+  }
+}
