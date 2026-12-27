@@ -4,13 +4,13 @@ Can a policy trained on a 15×15 grid play Snake in a browser just by watching t
 
 A learned agent filled the board in **5,457 of 6,000 simulator games**. With its weights frozen, it reached **200 apples in Google Snake** using canvas pixels and arrow keys. Each turn, a neural scorer chooses straight, left or right without a route planner, action mask or forced move.
 
-**[Download the interactive replay](https://github.com/RyanShechtman/snake-reinforcement-learning/releases/latest/download/replay.html)** · [Watch the Chrome recording](https://github.com/RyanShechtman/snake-reinforcement-learning/releases/latest/download/google-snake.mp4) · [Reproduce the experiments](EXPERIMENTS.md) · [AI disclosure](#project-credits)
+**[Open the interactive replay](https://ryanshechtman.github.io/snake-reinforcement-learning/)** · [Replay the 200-apple run](https://ryanshechtman.github.io/snake-reinforcement-learning/#long) · [Watch the 75-apple recording](https://github.com/RyanShechtman/snake-reinforcement-learning/releases/latest/download/google-snake.mp4) · [Reproduce the experiments](EXPERIMENTS.md) · [AI disclosure](#project-credits)
 
-[![Screenshot of the offline replay comparing the previous and current policies on move 4,693](viewer/replay.png)](https://github.com/RyanShechtman/snake-reinforcement-learning/releases/latest/download/replay.html)
+[![Screenshot of the interactive replay comparing the previous and current policies on move 4,693](viewer/replay.png)](https://ryanshechtman.github.io/snake-reinforcement-learning/)
 
 **The move that changed the game.** On seed `1650387`, both agents reach the same position with 12 empty cells. The blue snake takes the apple and eventually times out at 220. The green snake turns left and fills the board in 4,966 moves.
 
-Open the downloaded HTML file in a browser. Press **←** once to see the position before the split. Select **Finish** to compare outcomes or **Lost win** to see an example where the previous model wins. All six replay modes work offline.
+In the replay, press **←** once to see the position before the split. Select **Finish** to compare outcomes or **Lost win** to see an example where the previous model wins. You can also [download the replay](https://github.com/RyanShechtman/snake-reinforcement-learning/releases/latest/download/replay.html) and open the HTML file locally. All six modes work offline.
 
 ## What improved?
 
