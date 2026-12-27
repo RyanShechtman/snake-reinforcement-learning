@@ -1,3 +1,0 @@
--r requirements-demo.txt
-matplotlib==3.11.2
-torch==2.15.0
